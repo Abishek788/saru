@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Saru
 
-## Getting Started
+Saru is a paycheck-by-paycheck financial roadmap for building an emergency cushion, paying down debt, and funding a first home. It is a client-only Next.js application: all profile data and paycheck history stay in the browser through LocalStorage.
 
-First, run the development server:
+## Run locally
+
+Requirements: Node.js 20.9 or newer and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local URL printed by Next.js (normally [http://localhost:3000](http://localhost:3000)).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before publishing, verify the project with:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+No database, environment variables, or external services are required.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this directory to a Git repository on GitHub, GitLab, or Bitbucket.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Keep the detected framework as **Next.js** and the default build settings.
+4. Select **Deploy**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For a CLI deployment, install and authenticate the Vercel CLI, then run:
 
-## Deploy on Vercel
+```bash
+npx vercel
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Use `npx vercel --prod` for a production deployment after the project is linked.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Data behavior
+
+- The editable demo profile loads on first use.
+- Changes persist only in the current browser.
+- Settings can export/import a complete JSON backup.
+- Clearing browser storage removes the local profile.
+
+Built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Lucide React.
